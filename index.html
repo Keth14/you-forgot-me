@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111b1b"><meta name="description" content="A tiny friend who remembers you. A quiet little game about coming back.">
+<title>You Forgot Me — a little game about coming back</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
+:root{--ink:#e9e8d9;--muted:#9ba99c;--bg:#101918;--panel:#1b2925;--line:#34443c;--mint:#b5d1b4;--peach:#e9ad91;--gold:#e4cc8a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}body{min-height:100svh;display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#263a32 0%,#101918 62%)}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.app{width:min(100%,760px);min-height:100svh;padding:24px 22px 30px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font:500 12px 'DM Mono',monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}.chapter{font:11px 'DM Mono',monospace;color:#81948a;border:1px solid var(--line);padding:7px 10px;border-radius:99px}
+.intro{text-align:center;padding:8px 0 0}.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.2em;color:var(--peach);text-transform:uppercase}.intro h1{font:500 clamp(34px,7vw,54px) Fraunces,serif;letter-spacing:-.04em;margin:8px 0 5px}.intro p{color:var(--muted);font-size:14px;margin:0}
+.scene{position:relative;overflow:hidden;border:1px solid #425449;border-radius:22px;background:linear-gradient(180deg,#283d3c 0%,#344b49 56%,#24352f 56%,#1b2a25 100%);height:clamp(280px,46vh,390px);min-height:280px;box-shadow:0 24px 70px #0005;isolation:isolate}
+.window{position:absolute;inset:22px 18px auto;height:57%;border:9px solid #1b2927;border-radius:8px;background:linear-gradient(180deg,#718d91,#b4a58c 70%,#e6b18d);overflow:hidden;box-shadow:0 8px 0 #15211e}
+.sun{position:absolute;width:60px;height:60px;border-radius:50%;background:#f0c99a;top:18%;right:17%;box-shadow:0 0 55px #f0c99a77}
+.hill{position:absolute;bottom:-35px;width:130%;height:100px;border-radius:50% 50% 0 0;background:#657d6a;left:-15%}.hill.two{bottom:-55px;left:30%;background:#4b6657}
+.rain{position:absolute;inset:0;opacity:.22;background-image:repeating-linear-gradient(105deg,transparent 0 22px,#e4e7d6 23px,#e4e7d6 24px,transparent 25px 46px);animation:rain 1.2s linear infinite}
+@keyframes rain{to{background-position:0 46px}}
+.roomfloor{position:absolute;bottom:0;left:0;right:0;height:38%;background:repeating-linear-gradient(90deg,#263831 0 50px,#2d4037 51px 52px)}
+.rug{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);width:230px;height:42px;border-radius:50%;background:#6b6550;opacity:.65}
+.plant{position:absolute;bottom:31%;left:7%;font-size:48px;filter:drop-shadow(0 5px 3px #0004)}
+.lamp{position:absolute;bottom:31%;right:9%;font-size:48px;filter:drop-shadow(0 5px 3px #0004)}
+.pet-wrap{position:absolute;z-index:2;bottom:21%;left:50%;transform:translateX(-50%);width:170px;height:155px;display:grid;place-items:center;filter:drop-shadow(0 13px 10px #10191888);transition:transform .35s}
+.pet{position:relative;width:112px;height:104px;border-radius:48% 48% 43% 43%;background:#d7b58b;box-shadow:inset -10px -9px 0 #b58f70,inset 7px 8px 0 #f0d3a9;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-4px) scaleY(1.025)}}
+.ear{position:absolute;width:36px;height:47px;background:#c89f79;border-radius:70% 70% 25% 25%;top:-19px;z-index:-1}.ear.l{left:2px;transform:rotate(-28deg)}.ear.r{right:2px;transform:rotate(28deg)}
+.eye{position:absolute;top:43px;width:7px;height:10px;background:#352b25;border-radius:50%}.eye.l{left:31px}.eye.r{right:31px}
+.blush{position:absolute;top:57px;width:15px;height:8px;border-radius:50%;background:#d98f80;opacity:.55}.blush.l{left:18px}.blush.r{right:18px}
+.mouth{position:absolute;top:59px;left:50%;transform:translateX(-50%);width:10px;height:6px;border-bottom:2px solid #65473c;border-radius:0 0 50% 50%}
+.paw{position:absolute;bottom:-4px;width:29px;height:25px;border-radius:50%;background:#d7b58b;box-shadow:inset -4px -3px #b58f70}.paw.l{left:16px}.paw.r{right:16px}
+.pet.sleep .eye{height:2px;top:47px;border-radius:4px}.pet.sleep .mouth{height:3px}
+.pet.happy .mouth{height:12px;width:16px;border-bottom-width:3px}.pet.happy{animation:happy .45s ease-in-out 2,breathe 3.2s ease-in-out infinite}
+@keyframes happy{50%{transform:translateY(-13px) rotate(4deg)}}
+.heart{position:absolute;color:#f2b1a0;font-size:22px;animation:float 1.5s ease-out forwards;pointer-events:none}@keyframes float{to{transform:translateY(-85px) scale(1.4);opacity:0}}
+.scene-caption{position:absolute;z-index:4;bottom:12px;left:0;right:0;text-align:center;font:10px 'DM Mono',monospace;letter-spacing:.13em;color:#c3d0bd;text-transform:uppercase}
+.dialogue{border:1px solid var(--line);border-radius:16px;background:#1a2824;padding:17px 19px;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.speaker{font:10px 'DM Mono',monospace;color:var(--peach);letter-spacing:.16em;text-transform:uppercase}.line{font:500 19px Fraunces,serif;line-height:1.35}.subline{font-size:12px;color:var(--muted);line-height:1.5}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.action{background:#24352f;border:1px solid #405348;border-radius:13px;padding:13px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:background .2s,border .2s,transform .2s}.action:hover{background:#30443a;border-color:#7e9a82;transform:translateY(-2px)}.action:active{transform:scale(.97)}.action .emoji{font-size:22px}.action strong{font-size:12px;font-weight:600}.action small{font:9px 'DM Mono',monospace;color:#9ba99c}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:#182420;border:1px solid var(--line);border-radius:14px;padding:13px 15px}.card-head{display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.value{font:500 18px Fraunces,serif;margin-top:6px}.memory-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 2px 0}.memory-strip p{margin:0;font-size:11px;color:#91a096;line-height:1.5}.text-btn{border:0;background:none;color:var(--mint);font:10px 'DM Mono',monospace;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;padding:7px}
+.overlay{position:fixed;inset:0;background:#07100ee8;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex}.modal{width:min(100%,430px);max-height:82svh;overflow:auto;background:#1b2925;border:1px solid #536557;border-radius:20px;padding:24px;box-shadow:0 25px 80px #0009}.modal h2{font:500 30px Fraunces,serif;margin:0 0 6px}.modal>p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px}.memory-list{display:flex;flex-direction:column;gap:10px}.memory{border-left:2px solid #819b7c;padding:7px 0 7px 12px}.memory b{display:block;font:13px Fraunces,serif}.memory span{font:10px 'DM Mono',monospace;color:#91a096}.close{margin-top:18px;width:100%;border:1px solid #536557;border-radius:10px;padding:12px;background:#2a3b33;font-size:12px}
+.start{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 35%,#344c41,#101918 70%);display:flex;align-items:center;justify-content:center;padding:26px;text-align:center;transition:opacity .7s,visibility .7s}.start.hidden{opacity:0;visibility:hidden;pointer-events:none}.start-inner{max-width:420px}.start-art{font-size:66px;display:block;margin-bottom:25px;animation:breathe 3s infinite}.start h1{font:500 clamp(42px,10vw,62px) Fraunces,serif;line-height:1;margin:0 0 16px;letter-spacing:-.05em}.start p{font-size:14px;color:#aab8aa;line-height:1.7;margin:0 auto 25px;max-width:330px}.primary{border:0;background:var(--mint);color:#1b2925;border-radius:99px;padding:14px 24px;font-weight:700;font-size:12px;letter-spacing:.04em}.tiny{font:9px 'DM Mono',monospace;color:#74877a;margin-top:18px}
+@media(max-width:480px){.app{padding:18px 14px 24px;gap:14px}.scene{height:310px}.window{inset:17px 13px auto;height:55%}.pet-wrap{bottom:19%}.actions{gap:7px}.action{padding:12px 4px}.action strong{font-size:11px}.bottom{gap:7px}.card{padding:11px}.line{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="start" id="start"><div class="start-inner"><span class="start-art">🐻</span><div class="eyebrow">a tiny game about coming back</div><h1>You<br>Forgot Me.</h1><p>Someone small has been keeping a little corner of the world warm for you.<br><br>They don't need much. Just a minute.</p><button class="primary" id="begin">Come say hi</button><div class="tiny">NO SCORES · NO DEADLINES · JUST A LITTLE FRIEND</div></div></div>
+<main class="app">
+<header class="top"><div class="brand">a little place to return to</div><div class="chapter" id="chapter">DAY 01 · TOGETHER</div></header>
+<section class="intro"><div class="eyebrow">your tiny friend</div><h1>Miso's little room</h1><p>A quiet afternoon. The kettle's still warm.</p></section>
+<section class="scene" id="scene"><div class="window"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="rain" id="rain" style="display:none"></div></div><div class="roomfloor"></div><div class="rug"></div><div class="plant">🪴</div><div class="lamp">🪔</div>
+<div class="pet-wrap" id="petWrap"><div class="pet" id="pet"><i class="ear l"></i><i class="ear r"></i><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="mouth"></i><i class="paw l"></i><i class="paw r"></i></div></div><div class="scene-caption" id="sceneCaption">THE LIGHT IS NICE TODAY</div></section>
+<section class="dialogue"><div class="speaker" id="speaker">MISO</div><div class="line" id="line">Oh. You're here.</div><div class="subline" id="subline">I saved the sunny spot. It gets warm around this time.</div></section>
+<section class="actions" aria-label="Spend time with Miso">
+<button class="action" data-action="pet"><span class="emoji">🫳</span><strong>Give a head pat</strong><small>A LITTLE AFFECTION</small></button>
+<button class="action" data-action="tea"><span class="emoji">🍵</span><strong>Have some tea</strong><small>TAKE A BREATHER</small></button>
+<button class="action" data-action="play"><span class="emoji">🧶</span><strong>Play together</strong><small>MAKE A MEMORY</small></button>
+</section>
+<section class="bottom"><div class="card"><div class="card-head"><span>Little memories</span><span>✳</span></div><div class="value" id="memoryCount">0 collected</div></div><div class="card"><div class="card-head"><span>Time apart</span><span>♡</span></div><div class="value" id="away">Right here</div></div></section>
+<div class="memory-strip"><p id="footerNote">There's no rush. You can stay as long as you like.</p><button class="text-btn" id="openMemories">MEMORY BOOK ↗</button></div>
+</main>
+<div class="overlay" id="overlay"><div class="modal"><div class="eyebrow">the little things we keep</div><h2>Our memory book</h2><p>Small moments, saved right here. Every time you spend a little time together, something stays.</p><div class="memory-list" id="memoryList"></div><button class="close" id="closeMemories">Back to Miso</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='you-forgot-me-miso-v1';
+const now=()=>Date.now();
+const initial={created:now(),lastVisit:0,visits:0,memories:[],actions:0,lastAction:null};
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||initial}catch{state=initial}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
+const lines={
+first:["Oh. You're here.","I saved the sunny spot. It gets warm around this time."],
+return:["...hey.","I kept your place. I wasn't sure when you'd come back. That's okay."],
+long:["I know that sound.","It's been a little while, hasn't it? I kept the window seat for you."],
+pet:["Hehe. That's my favourite spot.","Could you do that one more time? Just kidding. ...Unless?"],
+tea:["I made two cups. Well, one and a half.","The other one got cold. I think tea tastes better when someone stays."],
+play:["You always make the room feel bigger.","I forgot what we were playing. I just liked having you here."],
+again:["I like these ordinary little minutes.","Nothing special happened. I think that's why I'll remember it."]
+};
+function say(key){const a=lines[key];$('speaker').textContent='MISO';$('line').textContent=a[0];$('subline').textContent=a[1]}
+function setPet(mode){$('pet').className='pet '+(mode||'')}
+function heart(){const h=document.createElement('span');h.className='heart';h.textContent='♡';h.style.left=(42+Math.random()*18)+'%';h.style.top='28%';$('scene').append(h);setTimeout(()=>h.remove(),1500)}
+function elapsed(ms){if(ms<60000)return 'Right here';const mins=Math.floor(ms/60000);if(mins<60)return mins+' min';const hours=Math.floor(mins/60);if(hours<24)return hours+' hr';const days=Math.floor(hours/24);return days===1?'1 day':days+' days'}
+function update(){ $('memoryCount').textContent=state.memories.length+' collected';$('away').textContent=state.lastVisit?elapsed(now()-state.lastVisit):'Right here';$('chapter').textContent='VISIT '+String(Math.max(1,state.visits)).padStart(2,'0')+' · TOGETHER'; }
+function addMemory(title,detail){state.memories.unshift({title,detail,at:now()});if(state.memories.length>30)state.memories.length=30}
+function action(type){
+state.actions++;state.lastAction=now();setPet('happy');heart();
+if(type==='pet'){say('pet');addMemory('A gentle head pat','Miso leaned into your hand.')}
+if(type==='tea'){say('tea');addMemory('Tea for two','The cups made a tiny clink.')}
+if(type==='play'){say('play');addMemory('A little game','You both forgot who was winning.')}
+if(state.actions%4===0){$('footerNote').textContent='Miso tucked this moment into the memory book.'}
+save();update();setTimeout(()=>setPet(''),1100);
+}
+function visit(){
+const gap=state.lastVisit?now()-state.lastVisit:0;
+state.visits++;
+if(!state.lastVisit){say('first');addMemory('The first hello','You found Miso in the afternoon light.')}
+else if(gap>86400000){say('long');$('rain').style.display='block';$('sceneCaption').textContent='A LITTLE RAIN CAME AND WENT';addMemory('You came back','Miso heard the door and looked up.')}
+else if(gap>900000){say('return');addMemory('A familiar hello','The room felt like itself again.')}
+else {say('again')}
+if(gap>86400000)$('footerNote').textContent='Miso is glad you're here. No explanation needed.';
+else $('footerNote').textContent='There's no rush. You can stay as long as you like.';
+state.lastVisit=now();save();update();
+}
+function renderMemories(){const list=$('memoryList');list.innerHTML='';if(!state.memories.length){list.innerHTML='<div class="memory"><b>Nothing here just yet.</b><span>Spend a little time together.</span></div>';return}
+state.memories.forEach(m=>{const d=document.createElement('div');d.className='memory';const b=document.createElement('b');b.textContent=m.title;const s=document.createElement('span');s.textContent=new Date(m.at).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});const p=document.createElement('div');p.className='subline';p.textContent=m.detail;d.append(b,s,p);list.append(d)})}
+$('begin').addEventListener('click',()=>{$('start').classList.add('hidden');visit()});
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.action)));
+$('openMemories').addEventListener('click',()=>{renderMemories();$('overlay').classList.add('show')});
+$('closeMemories').addEventListener('click',()=>$('overlay').classList.remove('show'));
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});
+if(state.visits>0){$('start').querySelector('p').innerHTML='Miso has been keeping the little room just as you left it.<br><br>Come on in. There is no need to explain.';$('begin').textContent='Go see Miso'}
+update();
+</script>
+</body></html>
