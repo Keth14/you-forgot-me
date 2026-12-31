@@ -71,13 +71,13 @@ let state;
 try{state=JSON.parse(localStorage.getItem(KEY))||initial}catch{state=initial}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
 const lines={
-first:["Oh. You're here.","I saved the sunny spot. It gets warm around this time."],
-return:["...hey.","I kept your place. I wasn't sure when you'd come back. That's okay."],
-long:["I know that sound.","It's been a little while, hasn't it? I kept the window seat for you."],
-pet:["Hehe. That's my favourite spot.","Could you do that one more time? Just kidding. ...Unless?"],
+first:["Oh. You’re here.","I saved the sunny spot. It gets warm around this time."],
+return:["...hey.","I kept your place. I wasn’t sure when you’d come back. That’s okay."],
+long:["I know that sound.","It’s been a little while, hasn’t it? I kept the window seat for you."],
+pet:["Hehe. That’s my favourite spot.","Could you do that one more time? Just kidding. ...Unless?"],
 tea:["I made two cups. Well, one and a half.","The other one got cold. I think tea tastes better when someone stays."],
 play:["You always make the room feel bigger.","I forgot what we were playing. I just liked having you here."],
-again:["I like these ordinary little minutes.","Nothing special happened. I think that's why I'll remember it."]
+again:["I like these ordinary little minutes.","Nothing special happened. I think that’s why I’ll remember it."]
 };
 function say(key){const a=lines[key];$('speaker').textContent='MISO';$('line').textContent=a[0];$('subline').textContent=a[1]}
 function setPet(mode){$('pet').className='pet '+(mode||'')}
@@ -100,8 +100,8 @@ if(!state.lastVisit){say('first');addMemory('The first hello','You found Miso in
 else if(gap>86400000){say('long');$('rain').style.display='block';$('sceneCaption').textContent='A LITTLE RAIN CAME AND WENT';addMemory('You came back','Miso heard the door and looked up.')}
 else if(gap>900000){say('return');addMemory('A familiar hello','The room felt like itself again.')}
 else {say('again')}
-if(gap>86400000)$('footerNote').textContent='Miso is glad you're here. No explanation needed.';
-else $('footerNote').textContent='There's no rush. You can stay as long as you like.';
+if(gap>86400000)$('footerNote').textContent='Miso is glad you’re here. No explanation needed.';
+else $('footerNote').textContent='There’s no rush. You can stay as long as you like.';
 state.lastVisit=now();save();update();
 }
 function renderMemories(){const list=$('memoryList');list.innerHTML='';if(!state.memories.length){list.innerHTML='<div class="memory"><b>Nothing here just yet.</b><span>Spend a little time together.</span></div>';return}
