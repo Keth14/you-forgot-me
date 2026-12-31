@@ -12,11 +12,13 @@ Play at https://keth14.github.io/you-forgot-me/ or open `index.html` in a browse
 
 ## Features
 
-- A small animated companion with a cozy, changing room.
+- A furry 3D bear cub who watches your finger, blinks, sips tea and chases yarn.
+- Stroke his head to pat him.
+- The window and lamp follow your real time of day; after a day away it rains, and he turns round to face you.
 - Three simple interactions, each creating a saved memory.
 - Remembers visits and gently acknowledges time apart.
 - Memory book stored locally in your browser using localStorage.
-- Responsive layout for phones and desktop.
+- Responsive layout for phones and desktop. 3D by [three.js](https://threejs.org) r149 (MIT).
 - No accounts, backend, analytics, or paid APIs.
 
 ## Controls
