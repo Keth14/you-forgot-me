@@ -11,6 +11,10 @@ A tiny browser game about coming back.
 Play at https://keth14.github.io/you-forgot-me/ or open `index.html` in a browser.
 
 ## Features
+- He hums now and then. Give him a scarf, quilt, flowers, honey, a storybook or a balloon, and they stay.
+- Breathe together for a minute, or tuck him in with a lullaby.
+- A new note from him each day, and a count of days together.
+- Add it to your home screen and it opens like an app, even offline.
 
 - A furry 3D bear cub who watches your finger, blinks, sips tea and chases yarn.
 - Stroke his head to pat him.
