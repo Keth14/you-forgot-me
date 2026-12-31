@@ -1,12 +1,14 @@
 # You Forgot Me
 
+> **[▶ PLAY IT NOW](https://keth14.github.io/you-forgot-me/)**
+
 A tiny browser game about coming back.
 
 **Miso** lives in a quiet little room. Spend a minute together: give a head pat, share tea, or play. The game keeps a small memory book and notices when you return after being away.
 
 ## Play
 
-Open `index.html` in a browser, or enable GitHub Pages for this repository (Settings → Pages → Build and deployment → GitHub Actions) to publish it.
+Play at https://keth14.github.io/you-forgot-me/ or open `index.html` in a browser.
 
 ## Features
 
